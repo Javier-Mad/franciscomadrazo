@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+.env.local
+vacation-search/.env_creds
+vacation-search/cron.log
+vacation-search/resultados.txt
