@@ -1,0 +1,35 @@
+name: Búsqueda Paquetes Vacacionales
+
+on:
+  schedule:
+    # Cada 3 días a las 9:00am hora México (CST = UTC-6 → 15:00 UTC)
+    # Días: 1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31
+    - cron: '0 15 */3 * *'
+  workflow_dispatch: # Permite ejecutar manualmente desde GitHub
+
+jobs:
+  buscar-paquetes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar Claude CLI
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Ejecutar búsqueda de paquetes
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python3 vacation-search/busqueda_vacaciones.py
